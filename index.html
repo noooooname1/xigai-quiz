@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>习概题库 · 刷题与背诵</title>
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand-btn" data-act="nav" data-view="home" title="返回总览">
+      <span class="seal">习概</span>
+      <span class="brand-title">题库手记</span>
+    </button>
+    <nav class="nav-pills" id="navPills" aria-label="主导航">
+      <button type="button" class="nav-pill" data-view="home">总览</button>
+      <button type="button" class="nav-pill" data-view="practice">刷题</button>
+      <button type="button" class="nav-pill" data-view="flashcard">闪卡</button>
+      <button type="button" class="nav-pill" data-view="exam">模考</button>
+      <button type="button" class="nav-pill" data-view="wrong">错题 <em id="navWrongCount">0</em></button>
+      <button type="button" class="nav-pill" data-view="essays">范文</button>
+    </nav>
+    <div class="topbar-tools">
+      <button type="button" class="icon-btn" data-act="open-cmd" title="搜索题目 / 跳题（Ctrl+K 或 /）">🔍<span class="tool-lbl"> 搜索</span></button>
+      <button type="button" class="icon-btn" data-act="open-cheat" title="口诀与易错速查">📖<span class="tool-lbl"> 口诀</span></button>
+      <button type="button" class="icon-btn" data-act="cycle-theme" id="themeBtn" title="切换纸张主题（宣纸 / 暖卷 / 墨夜）">☀️</button>
+      <button type="button" class="icon-btn" data-act="toggle-drawer" id="drawerBtn" title="打开题号地图抽屉">🗺</button>
+    </div>
+  </div>
+  <div class="top-progress"><i id="topProgressFill"></i></div>
+</header>
+
+<main class="stage" id="stage"></main>
+
+<div class="drawer-mask hidden" id="drawerMask" data-act="close-drawer"></div>
+<aside class="drawer hidden" id="drawer" aria-label="题号地图">
+  <div class="drawer-head">
+    <div>
+      <strong>题号地图</strong>
+      <small id="drawerSub">共 120 题</small>
+    </div>
+    <button type="button" class="ghost-xs" data-act="close-drawer">关闭</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <button type="button" class="ghost-xs" data-act="export">⬇ 导出</button>
+    <button type="button" class="ghost-xs" data-act="import">⬆ 导入</button>
+    <button type="button" class="ghost-xs danger" data-act="reset">重置</button>
+  </div>
+</aside>
+
+<div class="overlay hidden" id="cmdOverlay">
+  <div class="cmd-box" role="dialog" aria-label="快速搜索">
+    <div class="cmd-input-row">
+      <span>🔍</span>
+      <input id="cmdInput" type="text" placeholder="输入题号（如 30 / 115）、关键词（如 法治 / 双循环）或页码…">
+      <button type="button" class="ghost-xs" data-act="close-cmd">ESC</button>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+    <div class="cmd-foot">↑↓ 移动 · Enter 跳转 · ESC 关闭</div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="cheatOverlay">
+  <div class="cheat-box" role="dialog" aria-label="口诀与易错速查">
+    <div class="cheat-head">
+      <div>
+        <h3>高频对比与口诀速查</h3>
+        <p>覆盖本套 120 题里最常重复考查的核心概念与易混表述</p>
+      </div>
+      <button type="button" class="ghost-xs" data-act="close-cheat">关闭</button>
+    </div>
+    <div class="cheat-body" id="cheatBody"></div>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept=".json,application/json" class="hidden">
+
+<script src="data/single1.js?v=4"></script>
+<script src="data/single2.js?v=4"></script>
+<script src="data/multi1.js?v=4"></script>
+<script src="data/multi2.js?v=4"></script>
+<script src="data/judge.js?v=4"></script>
+<script src="data/essay.js?v=4"></script>
+<script src="data/cheatsheet.js?v=4"></script>
+<script src="js/core.js?v=4"></script>
+<script src="js/exam.js?v=4"></script>
+<script src="js/render.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+</body>
+</html>
